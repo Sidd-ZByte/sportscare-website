@@ -75,32 +75,10 @@ function About() {
           </div>
         </motion.div>
       </section>
+    
+    
 
-      {/* ===== EXPANDING SECTION ===== */}
-      <section className="expanding">
-        <motion.div
-          className="expanding-box"
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-        >
-          <h2>Expanding Our Horizon</h2>
-          <p>
-            While our roots run deep in basketball, the future of
-            SportsCare is multi-disciplinary. We are currently developing
-            state-of-the-art facilities and recruiting top-tier coaches
-            for Volleyball, Tennis, and Soccer.
-          </p>
-
-          <div className="sports-tags">
-            <span>Basketball</span>
-            <span>Volleyball (Coming Soon)</span>
-            <span>Tennis (Coming Soon)</span>
-          </div>
-        </motion.div>
-      </section>
-
-      <Footer />
+      
     </>
   );
 }

@@ -3,61 +3,94 @@ import { motion } from "framer-motion";
 function Hero() {
   return (
     <section className="hero">
-      <div className="hero-content">
-        <motion.p
-          className="tag"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.2 }}
-        >
-          Now Enrolling for Summer 2026
-        </motion.p>
+      <div className="hero-overlay" />
 
-        <motion.h1
-          initial={{ y: 40, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ delay: 0.4 }}
-        >
-          Elevate Your Game <br />
-          at <span>SportsCare</span>
-        </motion.h1>
+      <div className="hero-container">
 
-        <motion.p
-          className="hero-desc"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.6 }}
-        >
-          Premium basketball coaching focused on skill development,
-          game IQ, and athletic performance for players of all levels.
-        </motion.p>
-
-        <div className="hero-buttons">
-          <button className="primary-btn">Start Your Journey →</button>
-          <button className="secondary-btn">Meet Our Coaches</button>
+        {/* TITLE */}
+        <div className="hero-header">
+          <p className="tag">Recreative & Rewarding</p>
+          <h1>
+            Train. Compete. <span>Dominate.</span>
+          </h1>
+          <p className="hero-sub">
+            Two worlds. One vision. Elite coaching meets next-gen gaming.
+          </p>
         </div>
 
-        <div className="stats">
-          <div>
-            <h3>50+</h3>
-            <p>Expert Coaches</p>
-          </div>
-          <div>
-            <h3>2.5k</h3>
-            <p>Active Students</p>
-          </div>
-          <div>
-            <h3>15</h3>
-            <p>Training Facilities</p>
-          </div>
-          <div>
-            <h3>100%</h3>
-            <p>Commitment</p>
-          </div>
+        {/* CARDS */}
+        <div className="hero-cards">
+
+          {/* LEFT CARD - SPORTSCARE */}
+          <motion.div
+            className="card sportscare"
+            whileHover={{ scale: 1.04 }}
+          >
+            <div className="card-badge">ELITE COACHING</div>
+
+            {/* Animated Figure */}
+            <motion.div
+              className="figure"
+              animate={{ y: [0, -10, 0] }}
+              transition={{ repeat: Infinity, duration: 2 }}
+            >
+              🏀
+            </motion.div>
+
+            <h2>SportsCare Coaching</h2>
+            <p>
+             
+              Organised by Sunil Natarajan former Kerala Sports Council and M.G University Coach from April 2nd Onwards ;
+              at sports ground,Alappuzha.
+              All the participants will be rewarded by Shoes or T-shirts after this coaching Camp.
+            </p>
+
+            
+
+            <button className="primary-btn">Start Coaching →</button>
+          </motion.div>
+
+          {/* RIGHT CARD - HIT & RUN */}
+          <motion.div
+            className="card hitrun"
+            whileHover={{ scale: 1.04 }}
+          >
+            <div className="card-badge green">NEW GAME</div>
+
+            {/* Animated Figure */}
+            <motion.div
+              className="figure"
+              animate={{ x: [0, 20, 0] }}
+              transition={{ repeat: Infinity, duration: 1.5 }}
+            >
+              🏃‍♂️
+            </motion.div>
+
+            <h2>Hit & Run</h2>
+            <p>
+              This Game is designed to recreate fun and fundamentalsto evry individual Concurrently.
+             
+            </p>
+            <p>The Game will be played on every Saturday on SportsCare ground.The winning team will be rewarded by SportsCare. </p>
+            
+
+            <button className="secondary-btn">Explore Game →</button>
+          </motion.div>
+
         </div>
+
+        {/* PREMIUM DIVIDER */}
+        <div className="hero-divider">
+          <span>🏀 Play Hard</span>
+          <span>🔥 Stay Driven</span>
+          <span>🏆 Win Big</span>
+        </div>
+
       </div>
     </section>
+    
   );
+  
 }
 
 export default Hero;

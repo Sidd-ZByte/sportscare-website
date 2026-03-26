@@ -95,7 +95,7 @@ transition={{delay:i*0.2}}
 
 </section>
 
-<Footer/>
+
 
 </>
 

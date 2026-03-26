@@ -127,9 +127,6 @@ By submitting this form, you agree to our Terms and Conditions.
 </motion.form>
 
 </section>
-
-<Footer/>
-
 </>
 
 )

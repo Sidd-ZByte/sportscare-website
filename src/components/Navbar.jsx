@@ -1,30 +1,53 @@
-import { motion } from "framer-motion";
-import { Link } from "react-router-dom";
-function Navbar() {
-  return (
-    <motion.nav
-      className="navbar"
-      initial={{ y: -60, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.6 }}
-    >
-      <div className="logo">
-        <span className="logo-circle">🏀</span>
-        <span>SportsCare</span>
-      </div>
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 
+function Navbar() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  return (
+    <nav className="navbar">
+      <h2 className="logo">SportsCare</h2>
+
+      {/* Desktop Nav */}
       <ul className="nav-links">
-          <li><Link to="/">Home</Link></li>
-          <li><Link to="/about">About</Link></li>
-          <li><Link to="/programs">Programs</Link></li>
-          <li><Link to="/announcements">Announcements</Link></li>
-          <li><Link to="/store">Store</Link></li>
+        <li>Home</li>
+        <li>About</li>
+        <li>Programs</li>
+        <li>Store</li>
       </ul>
 
-      <Link to="/join" className="join-btn">
-          Join Academy
-      </Link>
-    </motion.nav>
+      <button className="join-btn">Join Academy</button>
+
+      {/* Hamburger */}
+      <div
+        className="hamburger"
+        onClick={() => setMenuOpen(!menuOpen)}
+      >
+        ☰
+      </div>
+
+      {/* Mobile Menu */}
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.div
+            className="mobile-menu"
+            initial={{ x: "100%" }}
+            animate={{ x: 0 }}
+            exit={{ x: "100%" }}
+            transition={{ duration: 0.4 }}
+          >
+            <p onClick={() => setMenuOpen(false)}>Home</p>
+            <p onClick={() => setMenuOpen(false)}>About</p>
+            <p onClick={() => setMenuOpen(false)}>Programs</p>
+            <p onClick={() => setMenuOpen(false)}>Store</p>
+
+            <button className="mobile-join">
+              Join Academy
+            </button>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </nav>
   );
 }
 

@@ -102,7 +102,7 @@ function Announcements() {
 
       </section>
 
-      <Footer />
+     
     </>
   );
 }
